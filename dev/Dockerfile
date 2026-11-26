@@ -38,7 +38,13 @@ USER agent
 RUN curl https://sh.rustup.rs -sSf | sh -s -- -y
 ENV PATH="/home/agent/.cargo/bin:${PATH}"
 RUN rustup component add rustfmt clippy
-RUN which rust-analyzer
+
+RUN cat <<EOT > "$HOME/.config/gitignore"
+# global ignores
+svamm.json
+opencode.json
+EOT
+RUN git config --global core.excludesFile '~/.config/gitignore'
 
 # tools from nix
 RUN nix --extra-experimental-features 'nix-command flakes' profile add \

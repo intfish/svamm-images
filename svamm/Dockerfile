@@ -9,6 +9,8 @@ RUN apt-get update && \
 		curl \
 		dnsmasq \
 		git \
+		iproute2 \
+		jq \
 		lld \
 		locales \
 		nano \
